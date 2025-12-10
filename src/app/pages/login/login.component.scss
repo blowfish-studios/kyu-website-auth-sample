@@ -1,0 +1,25 @@
+.login {
+  &__header {
+    flex-direction: column;
+    row-gap: 10px;
+  }
+
+  &-button {
+    &__container {
+      display: flex;
+      flex-direction: column;
+    }
+    &--google {
+      background-color: #eee;
+      margin-top: 10px;
+      span {
+        color: #333;
+      }
+    }
+    &--twitch {
+      background-color: #6441a5;
+      color: white;
+      margin-top: 10px;
+    }
+  }
+}

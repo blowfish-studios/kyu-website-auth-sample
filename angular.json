@@ -59,7 +59,8 @@
               "buildTarget": "kyu-oauth-sample:build:production"
             },
             "development": {
-              "buildTarget": "kyu-oauth-sample:build:development"
+              "buildTarget": "kyu-oauth-sample:build:development",
+              "port": 4201
             }
           },
           "defaultConfiguration": "development"

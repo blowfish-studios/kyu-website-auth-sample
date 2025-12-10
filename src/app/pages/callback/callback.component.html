@@ -1,0 +1,22 @@
+<section class="callback-wrapper">
+  <h1>Completing sign in...</h1>
+  <p>
+    We received the authorization response and are exchanging the <code>code</code> for your
+    access token.
+  </p>
+
+  @if (isLoading()) {
+    <div class="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Contacting token endpoint</span>
+    </div>
+  } @else {
+    <div class="status" [class.error]="error()">
+      @if (error()) {
+        <span>{{ error() }}</span>
+      } @else {
+        <span>Success! Redirecting you to the home page.</span>
+      }
+    </div>
+  }
+</section>
