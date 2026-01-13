@@ -1,0 +1,28 @@
+<section class="player-wrapper">
+  <h1>Player</h1>
+  <p class="subtitle">Loaded from <span class="endpoint">GET /v1/players/&#64;me</span>.</p>
+
+  <ng-container *ngIf="player$ | async as player; else loadingOrError">
+    <div class="player-card">
+      <div class="player-row">
+        <span>ID</span>
+        <strong>{{ player.id }}</strong>
+      </div>
+      <div class="player-row">
+        <span>Name</span>
+        <strong>{{ player.name }}</strong>
+      </div>
+      <div class="player-row">
+        <span>Data</span>
+        <strong>{{ player.data }}</strong>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #loadingOrError>
+    <p *ngIf="errorMessage; else loading" class="error">{{ errorMessage }}</p>
+    <ng-template #loading>
+      <p>Loading player...</p>
+    </ng-template>
+  </ng-template>
+</section>

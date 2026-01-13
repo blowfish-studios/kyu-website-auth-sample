@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map, tap } from 'rxjs';
 
+import { APP_SETTINGS } from '../app.settings';
+
 export interface TokenResponse {
   access_token: string;
   expires_in: number;
@@ -11,13 +13,11 @@ export interface TokenResponse {
   id_token: string;
 }
 
-const AUTH_BASE_URL = 'https://api.kyu.lvl77.com';
-
 const STATE_PAYLOAD = {
   type: 'PLAYER',
   platform: 'browser',
-  url: 'http://localhost:4201/auth/callback',
-  titleId: '71d07991-790d-46c2-82f0-4b272c9d102b'
+  url: APP_SETTINGS.callbackUrl,
+  titleId: APP_SETTINGS.titleId
 } as const;
 
 @Injectable({ providedIn: 'root' })
@@ -30,7 +30,7 @@ export class AuthService {
     params.set('state', btoa(JSON.stringify(STATE_PAYLOAD)));
     params.set('nonce', (Math.random() + 1).toString(36));
 
-    return `${AUTH_BASE_URL}/v1/auth/${provider}?${params.toString()}`;
+    return `${APP_SETTINGS.authBaseUrl}/v1/auth/${provider}?${params.toString()}`;
   }
 
   redirectToProvider(provider: 'google' | 'twitch'): void {
@@ -39,7 +39,7 @@ export class AuthService {
 
   exchangeCode(code: string): Observable<string> {
     console.log('exchangeCode', code);
-    const url = `${AUTH_BASE_URL}/v1/auth/token?code=${encodeURIComponent(code)}`;
+    const url = `${APP_SETTINGS.authBaseUrl}/v1/auth/token?code=${encodeURIComponent(code)}`;
     return this.http.get<TokenResponse>(url).pipe(
       map((response) => this.extractToken(response)),
       tap((token) => {
